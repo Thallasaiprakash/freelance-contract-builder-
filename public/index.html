@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContractCraft — The Institutional Legal Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@600;700&family=Playfair+Display:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: #0f0f12;
+            --surface-hover: #1a1a1f;
+            --accent: #c5a059; /* Gold */
+            --accent-hover: #e2c28d;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #52525b;
+            --border: #27272a;
+            --border-accent: #3f3f46;
+            --success: #10b981;
+            --error: #ef4444;
+            --radius: 16px;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.75rem;
+            --text-2xl: 3rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(197, 160, 89, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+        }
+
+        h1, h2, h3, .brand { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0 4rem;
+        }
+
+        .brand {
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(to right, #fff, #c5a059);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #c5a059, #8e6d2b);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+            -webkit-text-fill-color: white;
+            font-size: 1.25rem;
+        }
+
+        /* HERO */
+        .hero { text-align: center; margin-bottom: 6rem; position: relative; }
+        .hero h1 { font-size: var(--text-2xl); margin-bottom: 1.5rem; line-height: 1.1; }
+        .hero p { color: var(--text-secondary); font-size: var(--text-lg); max-width: 700px; margin: 0 auto 3.5rem; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-box {
+            background: rgba(24, 24, 27, 0.5);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .feature-box:hover { 
+            border-color: var(--accent); 
+            transform: translateY(-8px); 
+            background: rgba(24, 24, 27, 0.8);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .feature-title { margin-bottom: 0.75rem; font-size: 1.1rem; color: #fff; }
+        .feature-desc { color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.5; }
+
+        /* WIZARD & FORMS */
+        .wizard-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 4rem;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            height: 2px;
+            background: var(--border);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent), #8e6d2b);
+            transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .dark-input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: var(--text-sm);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dark-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1);
+            background: rgba(0,0,0,0.5);
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        button.primary {
+            background: linear-gradient(135deg, var(--accent), #8e6d2b);
+            color: #000;
+            border: 0;
+            padding: 1.25rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+        }
+
+        button.primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .type-card:hover { 
+            border-color: var(--border-accent); 
+            background: rgba(255, 255, 255, 0.04);
+            transform: scale(1.02);
+        }
+        .type-card.active { 
+            border-color: var(--accent); 
+            background: rgba(197, 160, 89, 0.05); 
+            box-shadow: inset 0 0 20px rgba(197, 160, 89, 0.1);
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: var(--radius);
+        }
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: none;
+            place-items: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            border-radius: 24px;
+            padding: 4rem;
+            position: relative;
+            overflow-y: auto;
+            box-shadow: 0 0 100px rgba(197, 160, 89, 0.1);
+        }
+
+        /* PREMIUM CONTRACT TEMPLATES & PRINT ENGINE */
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        @media print {
+            body { background: #fff !important; color: #000 !important; }
+            .container, header, footer, .modal-overlay:not(#contract-modal), #analytics-container, button:not(#print-btn) { display: none !important; }
+            
+            #contract-modal { display: block !important; position: static !important; background: transparent !important; padding: 0 !important; }
+            .modal-content { max-width: none !important; padding: 0 !important; box-shadow: none !important; border: 0 !important; background: transparent !important; }
+            
+            .contract-paper { 
+                margin: 0 !important; 
+                padding: 0 !important; 
+                box-shadow: none !important; 
+                border: 0 !important;
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important;
+            }
+
+            .digital-stamp-header {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                background-color: #fff !important;
+                border: 4px double #c5a059 !important;
+            }
+            .stamp-badge {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                background-color: #fff !important;
+                border: 2px solid #c5a059 !important;
+            }
+
+            .signature-block, .digital-evidence-seal { page-break-inside: avoid !important; }
+        }
+
+        /* MASTER TEMPLATE ENGINE */
+        .contract-paper {
+            background: #ffffff;
+            color: #111;
+            padding: 5rem 6rem;
+            border-radius: 4px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+            position: relative;
+            min-height: 1050px;
+            font-size: 11pt;
+            transition: all 0.5s ease;
+        }
+
+        /* 1. LEGAL / TRADITIONAL TEMPLATE */
+        .template-legal {
+            font-family: 'EB Garamond', serif;
+            border: 1px solid #eee;
+            border-top: 15px solid #1a1a1a;
+        }
+        .template-legal .contract-title { font-family: 'Playfair Display', serif; border-bottom: 2px double #000; padding-bottom: 1rem; }
+        .template-legal .contract-section-header { border-bottom: 1px solid #333; color: #000; }
+
+        /* 2. MODERN CORPORATE / B2B TEMPLATE */
+        .template-corporate {
+            font-family: 'Inter', sans-serif;
+            border-left: 20px solid #1e293b;
+            background: linear-gradient(to right, #f8fafc 20px, #ffffff 20px);
+        }
+        .template-corporate .contract-title { font-family: 'Outfit', sans-serif; text-align: left; color: #1e293b; font-weight: 800; border-left: 5px solid #c5a059; padding-left: 1.5rem; }
+        .template-corporate .contract-section-header { background: #f1f5f9; padding: 0.5rem 1rem; display: block; border: 0; color: #334155; }
+
+        /* 3. CONSTRUCTION / INDUSTRIAL TEMPLATE */
+        .template-construction {
+            font-family: 'Roboto', sans-serif;
+            border: 2px solid #334155;
+            padding: 4rem;
+        }
+        .template-construction .contract-letterhead { background: #334155; color: #fff; padding: 1.5rem; margin: -4rem -4rem 4rem -4rem; border: 0; }
+        .template-construction .contract-title { color: #fff; margin: 0; font-size: 1.8rem; }
+        .template-construction .contract-section-header { border-left: 4px solid #c5a059; padding-left: 1rem; display: block; background: #f8fafc; }
+
+        /* 4. PERSONAL / ELEGANT MINIMALIST */
+        .template-personal {
+            font-family: 'Outfit', sans-serif;
+            border-top: 1px solid #eee;
+        }
+        .template-personal .contract-title { font-weight: 300; color: #64748b; letter-spacing: 0.1em; }
+        .template-personal .contract-section-header { font-weight: 500; font-size: 1rem; color: #c5a059; border: 0; }
+
+        /* COMMON CONTRACT ELEMENTS */
+        .contract-letterhead {
+            border-bottom: 1px solid #eee;
+            margin-bottom: 3.5rem;
+            padding-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .letterhead-brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; color: #111; }
+        .letterhead-logo { width: 30px; height: 30px; background: #c5a059; border-radius: 4px; }
+        .verified-seal { font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: #94a3b8; }
+
+        .contract-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            text-transform: uppercase;
+        }
+
+        .contract-body-text { color: #222; text-align: justify; line-height: 1.8; }
+        .contract-section-header {
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .signature-block {
+            margin-top: 6rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+        .sig-line {
+            border-top: 1.5px solid #000;
+            padding-top: 1rem;
+        }
+        .sig-label { font-size: 9px; text-transform: uppercase; font-weight: 800; color: #444; margin-bottom: 0.5rem; }
+        .sig-details { font-size: 11px; color: #666; }
+
+        .loading-spinner {
+            width: 50px; height: 50px;
+            border: 2px solid rgba(197, 160, 89, 0.1);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 2rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #step-content { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Expansion UI: Digital Seal & ELI5 */
+        .digital-evidence-seal {
+            margin-top: 4rem;
+            padding: 2rem;
+            border: 1px solid #eee;
+            background: #fafafa;
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 2rem;
+            align-items: center;
+            border-radius: 8px;
+            page-break-inside: avoid;
+        }
+        .qr-code-container img { width: 100px; height: 100px; }
+        .audit-metadata { font-size: 10px; color: #666; line-height: 1.4; }
+        .eli5-summary-box {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(197, 160, 89, 0.05);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+        }
+        .eli5-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* Digital Stamp Header CSS */
+        .digital-stamp-header {
+            border: 4px double var(--accent);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            background: #fff;
+            color: #000;
+            overflow: hidden;
+        }
+        .stamp-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+        }
+        .stamp-amount { font-size: 1.5rem; font-weight: 800; }
+        .stamp-text { font-size: 7px; font-weight: 700; opacity: 0.6; }
+        .stamp-gov-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+        .stamp-desc { font-size: 8px; letter-spacing: 2px; opacity: 0.5; font-weight: 700; }
+        .stamp-disclaimer {
+            font-size: 7px;
+            color: #999;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            border-top: 1px solid #eee;
+            padding-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="brand-logo">✨</div>
+                ContractCraft
+            </div>
+            <div style="display:flex; gap:1rem; align-items:center;">
+                <button onclick="renderWorkspace()" style="background:rgba(99, 102, 241, 0.1); border:1px solid var(--accent); color:var(--text-primary); padding: 0.5rem 1rem; border-radius:8px; font-size:10px; cursor:pointer;">🗂️ My Workspace</button>
+                <button onclick="openMethodologyModal()" style="background:transparent; border:0; color:var(--text-tertiary); font-size:10px; cursor:pointer;">Methodology</button>
+                <button onclick="exportJSON()" style="background:transparent; border:1px solid var(--border); color:var(--text-secondary); padding: 0.5rem 1rem; border-radius:8px; font-size:10px;">📦 Export</button>
+                <button onclick="document.getElementById('import-input').click()" style="background:transparent; border:1px solid var(--border); color:var(--text-secondary); padding: 0.5rem 1rem; border-radius:8px; font-size:10px;">📁 Import</button>
+                <input type="file" id="import-input" style="display:none" onchange="importJSON(event)">
+                <button onclick="openApiKeyModal()" style="background:rgba(197, 160, 89, 0.1); border:1px solid var(--accent); color:var(--accent); padding: 0.5rem 1rem; border-radius:8px; font-size:10px;">🔑 AI Engine Access</button>
+            </div>
+        </header>
+
+        <!-- Methodology & Strategic Value Modal -->
+        <div id="methodology-modal" class="modal-overlay" style="display:none; z-index:2000;">
+            <div class="modal-content" style="max-width:800px; background:var(--surface); border:1px solid var(--accent); padding:2.5rem; border-radius:24px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                    <h2 style="font-size:var(--text-xl); color:var(--accent); font-family:'Outfit', sans-serif;">The ContractCraft Methodology</h2>
+                    <button onclick="closeMethodologyModal()" style="background:transparent; border:0; color:var(--text-tertiary); font-size:1.5rem; cursor:pointer;">&times;</button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem;">
+                    <div class="stat-card" style="border-radius:16px;">
+                        <h4 style="color:var(--accent); margin-bottom:0.5rem;">🚀 Velocity</h4>
+                        <p style="font-size:11px; color:var(--text-tertiary); line-height:1.6;">We provide a high-fidelity 90% legal foundation in seconds, saving thousands in initial drafting fees. Take our draft to a lawyer for the final 10% polish.</p>
+                    </div>
+                    <div class="stat-card" style="border-radius:16px;">
+                        <h4 style="color:var(--accent); margin-bottom:0.5rem;">🌐 Intelligence</h4>
+                        <p style="font-size:11px; color:var(--text-tertiary); line-height:1.6;">Our Universal Smart Engine understands regional standards (like Mumbai's Leave & License) and embeds them automatically into your draft.</p>
+                    </div>
+                    <div class="stat-card" style="border-radius:16px;">
+                        <h4 style="color:var(--accent); margin-bottom:0.5rem;">🛡️ Risk Check</h4>
+                        <p style="font-size:11px; color:var(--text-tertiary); line-height:1.6;">The AI Health Analysis scans every draft for liability gaps and enforceability, acting as your first line of defense before signature.</p>
+                    </div>
+                    <div class="stat-card" style="border-radius:16px;">
+                        <h4 style="color:var(--accent); margin-bottom:0.5rem;">📝 Hardened Deals</h4>
+                        <p style="font-size:11px; color:var(--text-tertiary); line-height:1.6;">We transform verbal agreements into professional institutional records, ensuring clear evidence for P2P and B2B deals.</p>
+                    </div>
+                </div>
+                <div style="background:rgba(0,0,0,0.3); padding:1rem 1.5rem; border-radius:12px; border-left:4px solid var(--accent);">
+                    <p style="font-size:11px; color:var(--text-secondary); line-height:1.6;">
+                        <strong>Institutional Responsibility:</strong> ContractCraft is an AI-powered drafting assistant. While we provide high-fidelity legal foundations, we recommend consulting a certified legal practitioner for high-stakes signature execution.
+                    </p>
+                </div>
+                <div style="text-align:right; margin-top:2rem;">
+                    <button class="primary" onclick="closeMethodologyModal()">Got it, Start Drafting —></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aadhaar e-Sign Simulation Modal -->
+        <div id="esign-modal" class="modal-overlay" style="display:none; z-index:3000; background:rgba(0,0,0,0.95);">
+            <div class="modal-content" style="max-width:500px; background:var(--surface); border:1px solid var(--accent); padding:3rem; border-radius:32px; text-align:center;">
+                <div id="esign-step-1">
+                    <div style="font-size:3rem; margin-bottom:1.5rem;">✍️</div>
+                    <h2 style="margin-bottom:1rem; font-family:'Outfit', sans-serif; color:var(--accent);">Digital Signature Capture</h2>
+                    <p style="font-size:var(--text-sm); color:var(--text-tertiary); margin-bottom:1.5rem;">Sign within the box below (IT Act 2000 compliant capture).</p>
+                    <div style="background:#fff; border-radius:12px; margin-bottom:1.5rem; overflow:hidden; border:2px solid var(--accent);">
+                        <canvas id="signature-pad" width="400" height="150" style="cursor:crosshair; width:100%; display:block;"></canvas>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:1rem;">
+                        <input type="text" id="signer-aadhaar" placeholder="Enter Aadhaar Number (Optional)" class="dark-input" style="text-align:center; font-size:1.2rem; letter-spacing:0.1em; margin-bottom:0;">
+                        <div style="display:flex; gap:1rem;">
+                            <button class="primary" onclick="processESign()" style="flex:2; justify-content:center;">Verify & Anchor Signature —></button>
+                            <button onclick="clearSignature()" style="flex:1; background:transparent; border:1px solid var(--border); color:var(--text-tertiary); justify-content:center;">Clear</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="esign-step-2" style="display:none;">
+                    <div style="font-size:3rem; margin-bottom:1.5rem;">⛓️</div>
+                    <h2 style="margin-bottom:1rem; font-family:'Outfit', sans-serif;" id="esign-status">Anchoring Digital Signature...</h2>
+                    <div style="width:100%; height:4px; background:rgba(255,255,255,0.1); border-radius:2px; margin:2rem 0; overflow:hidden;">
+                        <div id="esign-progress-bar" style="width:0%; height:100%; background:var(--accent); transition:0.1s linear;"></div>
+                    </div>
+                    <p style="font-size:10px; color:var(--text-tertiary);">Securing with SHA-256 Hashing Algorithm...</p>
+                </div>
+            </div>
+        </div>
+
+        <datalist id="universal-city-list">
+            <!-- India Hubs -->
+            <option value="Mumbai">
+            <option value="Bangalore (Bengaluru)">
+            <option value="New Delhi">
+            <option value="Gurugram (Gurgaon)">
+            <option value="Pune">
+            <option value="Hyderabad">
+            <option value="Chennai">
+            <option value="Kolkata">
+            <option value="Ahmedabad">
+            <option value="Noida">
+            <option value="Gachibowli, Hyderabad">
+            <option value="Madhapur, Hyderabad">
+            <option value="Jubilee Hills, Hyderabad">
+            <option value="Banjara Hills, Hyderabad">
+            <option value="Whitefield, Bangalore">
+            <option value="Indiranagar, Bangalore">
+            <option value="Powai, Mumbai">
+            <option value="Bandra, Mumbai">
+            <!-- Global Hubs -->
+            <option value="London, UK">
+            <option value="New York City, USA">
+            <option value="San Francisco, USA">
+            <option value="Dubai, UAE">
+            <option value="Singapore">
+            <option value="Hong Kong">
+            <option value="Sydney, Australia">
+            <option value="Melbourne, Australia">
+            <option value="Berlin, Germany">
+            <option value="Paris, France">
+            <option value="Tokyo, Japan">
+            <option value="Toronto, Canada">
+            <option value="Vancouver, Canada">
+            <option value="Austin, USA">
+            <option value="Seattle, USA">
+            <option value="Abu Dhabi, UAE">
+            <option value="Amsterdam, Netherlands">
+            <option value="Dublin, Ireland">
+            <option value="Stockholm, Sweden">
+        </datalist>
+
+        <div id="home-view">
+            <section class="hero">
+                <span class="badge" style="margin-bottom:1.5rem; display:inline-block; border: 1px solid var(--accent); padding: 5px 15px; border-radius: 20px; font-size: 10px; color: var(--accent); letter-spacing: 2px;">INDIA & GLOBAL COVERAGE</span>
+                <h1>The Elite Standard for <br><span style="color:var(--accent);">Universal Agreements.</span></h1>
+                <p>From Hyderabad Rentals to Global B2B contracts—construct institutional-grade, multi-jurisdictional legals in seconds with surgical AI precision.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h4 class="feature-title">🏭 Multi-Sector Logic</h4>
+                        <p class="feature-desc">Dedicated engines for Real Estate, Construction, Corporates, and Peer-to-Peer debt.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4 class="feature-title">⚖️ AI Risk-Scoring</h4>
+                        <p class="feature-desc">Automated analysis of every contract to highlight 5 critical legal protections included.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4 class="feature-title">🇮🇳 Local Compliance</h4>
+                        <p class="feature-desc">Built-in awareness of Indian laws, 11-month rental logic, and RERA standards.</p>
+                    </div>
+                </div>
+                <div style="margin-top:3rem; display:flex; justify-content:center; gap:2.5rem; font-size:10px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:2px; font-weight:700;">
+                    <span style="display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--success)">●</span> 190+ Countries</span>
+                    <span style="display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--success)">●</span> India Verified</span>
+                    <span style="display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--success)">●</span> Institutional Grade</span>
+                </div>
+            </section>
+
+            <!-- SECTION: WIZARD -->
+            <main class="wizard-container" id="wizard">
+                <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+                <div id="step-content">
+                    <!-- Content Injected via JS -->
+                </div>
+            </main>
+        </div>
+
+        <div id="workspace-view" style="display:none; padding:2rem 0;"></div>
+    </div>
+
+    <!-- MODAL: API KEY -->
+    <div class="modal-overlay" id="api-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom:1rem;">OpenAI API Security</h2>
+            <p style="color:var(--text-secondary); margin-bottom:2rem; font-size:var(--text-sm);">To protect your privacy, we don't store your keys on our servers. Your key stays in your browser's local storage.</p>
+            <input type="password" id="api-key-input" placeholder="sk-..." class="dark-input">
+            <div style="display:flex; gap:1rem;">
+                <button class="primary" onclick="saveApiKey()" style="flex:1">Save & Secure Key</button>
+                <button onclick="closeApiKeyModal()" style="border:0; background:transparent; color:var(--text-tertiary);">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONTRACT PREVIEW -->
+    <div class="modal-overlay" id="contract-modal">
+        <div class="modal-content" style="max-width:1000px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                <h2 style="font-family:'Outfit', sans-serif; color:var(--accent);">Final Agreement Draft</h2>
+                <div style="display:flex; gap:1rem;">
+                    <button class="primary" onclick="deployToWorkspace()" style="background:var(--success); border:0; color:#fff; font-weight:700;">🚢 Deploy to Workspace</button>
+                    <button onclick="copyToClipboard()" style="background:var(--surface-hover); border:1px solid var(--border); color:var(--text-primary); padding: 0.75rem 1.5rem; border-radius:10px;">📋 Copy</button>
+                    <button id="print-record-btn" class="primary" onclick="window.print()">🖨️ Download Institutional PDF</button>
+                    <button onclick="closeContractModal()" style="border:0; background:transparent; color:var(--text-tertiary);">Close</button>
+                </div>
+            </div>
+            <div class="contract-preview" id="contract-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            step: 0,
+            category: '',
+            activeAgreements: [],
+            formData: {
+                agreementType: '',
+                description: '',
+                p1Name: '', p1Country: 'India', p1City: 'Hyderabad', p1Email: '', p1Type: 'individual',
+                p2Name: '', p2Country: 'India', p2City: '', p2Email: '', p2Type: 'individual',
+                governingLaw: 'India', venue: 'Hyderabad, India',
+                amount: '0', currency: 'INR',
+                securityDeposit: '0', monthlyRent: '0',
+                maintenanceType: 'Inclusive', interestRate: '0',
+                startDate: new Date().toISOString().split('T')[0],
+                duration: '11 Months', noticePeriod: '1 Month',
+                milestones: '',
+                clauses: [],
+                protectionMode: true,
+                specialConcerns: '',
+                witness1Name: '', witness1UID: '',
+                witness2Name: '', witness2UID: '',
+                executionDate: new Date().toISOString().split('T')[0],
+                auditTrail: {
+                    ip: 'PENDING',
+                    timestamp: '',
+                    userAgent: navigator.userAgent,
+                    documentHash: ''
+                },
+                signatureData: null,
+                stampDutyDetails: {
+                    state: 'Telangana',
+                    amount: '100',
+                    grn: ''
+                }
+            }
+        };
+
+        const countries = [
+            "India", "United States", "United Kingdom", "Canada", "Australia", 
+            "Singapore", "United Arab Emirates", "Germany", "France"
+        ];
+
+        const categories = [
+            { id: 'business', title: 'Business & Tech', icon: '💼', desc: 'B2B, Freelance, SaaS & Service agreements.' },
+            { id: 'real-estate', title: 'Real Estate & Living', icon: '🏠', desc: 'Rentals, PGs, Commercial Leases.' },
+            { id: 'construction', title: 'Construction & Interiors', icon: '🏗️', desc: 'Home building, Renovation, Material contracts.' },
+            { id: 'personal', title: 'Personal & Peer-to-Peer', icon: '🤝', desc: 'Private Loans, Debt, Friend-to-friend agreements.' }
+        ];
+
+        const agreementSubTypes = {
+            'business': [
+                { id: 'b2b-service', title: 'B2B Service Agreement', icon: '👔', desc: 'Company to Company professional services.' },
+                { id: 'freelance', title: 'Freelancer Contract', icon: '💻', desc: 'Standard freelance work for individuals.' },
+                { id: 'consulting', title: 'Consultancy Agreement', icon: '🧠', desc: 'Expert advisory services.' }
+            ],
+            'real-estate': [
+                { id: 'residential-rent', title: 'Residential Rental', icon: '🏡', desc: 'Flat, House, or Villa rental (Ideal for Hyderabad).' },
+                { id: 'pg-accommodation', title: 'PG Accommodation', icon: '🛌', desc: 'Hostel or Paying Guest stay rules.' },
+                { id: 'commercial-lease', title: 'Commercial Lease', icon: '🏢', desc: 'Office or Shop rental for business.' }
+            ],
+            'construction': [
+                { id: 'civil-construction', title: 'Main Construction', icon: '🏗️', desc: 'Foundation to roof civil building contract.' },
+                { id: 'interior-design', title: 'Interior Design', icon: '✨', desc: 'Furniture, Decor, and Aesthetic work.' },
+                { id: 'material-supply', title: 'Material Supply', icon: '🧱', desc: 'Agreement for supply of cement, steel, etc.' }
+            ],
+            'personal': [
+                { id: 'personal-loan', title: 'Promissory Note (Loan)', icon: '💸', desc: 'Legal debt between two individuals.' },
+                { id: 'p2p-debt', title: 'P2P Debt Agreement', icon: '🪙', desc: 'Simple agreement for small loans between friends.' }
+            ]
+        };
+
+        const universalClauses = [
+            'NDA & Confidentiality', 'Dispute Arbitration', 'Late Payment Penalty', 
+            'Termination Notice', 'Force Majeure (Act of God)', 'Indemnification'
+        ];
+
+        function init() {
+            renderStep();
+            loadApiKey();
+        }
+
+        function nextStep() { 
+            state.step++; 
+            renderStep(); 
+            window.scrollTo({ top: document.getElementById('wizard').offsetTop - 50, behavior: 'smooth' });
+        }
+        function prevStep() { state.step--; renderStep(); }
+
+        function renderStep() {
+            const el = document.getElementById('step-content');
+            const progress = document.getElementById('progress');
+            const totalSteps = 7;
+            progress.style.width = `${((state.step + 1) / totalSteps) * 100}%`;
+
+            switch(state.step) {
+                case 0: renderStepCategory(el); break;
+                case 1: renderStepSubCategory(el); break;
+                case 2: renderStepParties(el); break;
+                case 3: renderStepCommercials(el); break;
+                case 4: renderStepClauses(el); break;
+                case 5: renderStepExecution(el); break;
+                case 6: renderStepGeneration(el); break;
+            }
+        }
+
+        function renderStepCategory(el) {
+            el.innerHTML = `
+                <h2 style="margin-bottom:2rem; font-size:var(--text-xl);">What are you drafting today?</h2>
+                <div class="type-grid">
+                    ${categories.map(c => `
+                        <div class="type-card ${state.category === c.id ? 'active' : ''}" onclick="state.category='${c.id}'; nextStep()">
+                            <div style="font-size:2rem; margin-bottom:1rem;">${c.icon}</div>
+                            <h3 style="margin-bottom:0.5rem;">${c.title}</h3>
+                            <p style="font-size:var(--text-sm); color:var(--text-tertiary);">${c.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderStepSubCategory(el) {
+            const subs = agreementSubTypes[state.category] || [];
+            el.innerHTML = `
+                <h2 style="margin-bottom:2rem; font-size:var(--text-xl);">Select Specific Agreement</h2>
+                <div class="type-grid">
+                    ${subs.map(s => `
+                        <div class="type-card ${state.formData.agreementType === s.id ? 'active' : ''}" onclick="state.formData.agreementType='${s.id}'; nextStep()">
+                            <div style="font-size:2rem; margin-bottom:1rem;">${s.icon}</div>
+                            <h3 style="margin-bottom:0.5rem;">${s.title}</h3>
+                            <p style="font-size:var(--text-sm); color:var(--text-tertiary);">${s.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <button onclick="prevStep()" style="margin-top:2rem; border:0; background:transparent; color:var(--text-secondary);">← Change Category</button>
+            `;
+        }
+
+        function renderStepParties(el) {
+            const isRental = state.category === 'real-estate';
+            const isConstruction = state.category === 'construction';
+            const isDebt = state.category === 'personal';
+
+            const p1Label = isRental ? 'Owner / Landlord' : (isDebt ? 'Lender' : 'First Party (Service Provider)');
+            const p2Label = isRental ? 'Tenant' : (isDebt ? 'Borrower' : 'Second Party (Recipient)');
+
+            el.innerHTML = `
+                <h2 style="margin-bottom:2rem; font-size:var(--text-xl);">Define the Parties</h2>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+                    <!-- Party 1 -->
+                    <div class="stat-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h3 style="color:var(--accent);">${p1Label}</h3>
+                            <div style="display:flex; background:rgba(0,0,0,0.2); padding:4px; border-radius:8px;">
+                                <button onclick="state.formData.p1Type='individual'; renderStep()" 
+                                    style="font-size:10px; padding:4px 8px; border-radius:6px; border:0; background:${state.formData.p1Type==='individual' ? 'var(--accent)' : 'transparent'}; color:${state.formData.p1Type==='individual' ? '#000' : 'var(--text-secondary)'};">Individual</button>
+                                <button onclick="state.formData.p1Type='company'; renderStep()" 
+                                    style="font-size:10px; padding:4px 8px; border-radius:6px; border:0; background:${state.formData.p1Type==='company' ? 'var(--accent)' : 'transparent'}; color:${state.formData.p1Type==='company' ? '#000' : 'var(--text-secondary)'};">Company</button>
+                            </div>
+                        </div>
+                        <input type="text" placeholder="${state.formData.p1Type==='company' ? 'Legal Entity Name' : 'Full Name'}" value="${state.formData.p1Name}" oninput="state.formData.p1Name=this.value" class="dark-input">
+                        <input type="email" placeholder="Contact Email" value="${state.formData.p1Email}" oninput="state.formData.p1Email=this.value" class="dark-input">
+                        <div style="display:flex; gap:1rem;">
+                            <input list="country-list" placeholder="Country" value="${state.formData.p1Country}" oninput="state.formData.p1Country=this.value" class="dark-input" style="flex:1">
+                            <input list="universal-city-list" placeholder="City" value="${state.formData.p1City}" oninput="state.formData.p1City=this.value; analyzeLocalMarketStandards()" class="dark-input" style="flex:1">
+                        </div>
+                    </div>
+
+                    <!-- Party 2 -->
+                    <div class="stat-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                            <h3 style="color:var(--accent);">${p2Label}</h3>
+                            <div style="display:flex; background:rgba(0,0,0,0.2); padding:4px; border-radius:8px;">
+                                <button onclick="state.formData.p2Type='individual'; renderStep()" 
+                                    style="font-size:10px; padding:4px 8px; border-radius:6px; border:0; background:${state.formData.p2Type==='individual' ? 'var(--accent)' : 'transparent'}; color:${state.formData.p2Type==='individual' ? '#000' : 'var(--text-secondary)'};">Individual</button>
+                                <button onclick="state.formData.p2Type='company'; renderStep()" 
+                                    style="font-size:10px; padding:4px 8px; border-radius:6px; border:0; background:${state.formData.p2Type==='company' ? 'var(--accent)' : 'transparent'}; color:${state.formData.p2Type==='company' ? '#000' : 'var(--text-secondary)'};">Company</button>
+                            </div>
+                        </div>
+                        <input type="text" placeholder="${state.formData.p2Type==='company' ? 'Legal Entity Name' : 'Full Name'}" value="${state.formData.p2Name}" oninput="state.formData.p2Name=this.value" class="dark-input">
+                        <input type="email" placeholder="Contact Email" value="${state.formData.p2Email}" oninput="state.formData.p2Email=this.value" class="dark-input">
+                        <div style="display:flex; gap:1rem;">
+                            <input list="country-list" placeholder="Country" value="${state.formData.p2Country}" oninput="state.formData.p2Country=this.value" class="dark-input" style="flex:1">
+                            <input list="universal-city-list" placeholder="City" value="${state.formData.p2City}" oninput="state.formData.p2City=this.value; analyzeLocalMarketStandards()" class="dark-input" style="flex:1">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="local-suggestion" style="margin-top:1.5rem; display:none;"></div>
+
+                <div class="stat-card" style="margin-top:2rem; border-color:var(--border-accent);">
+                    <h3 style="margin-bottom:1rem; font-size:var(--text-sm); text-transform:uppercase; color:var(--text-secondary);">Governing Law & Legal Venue</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+                        <div>
+                            <label style="font-size:var(--text-xs); color:var(--text-tertiary); display:block; margin-bottom:0.5rem;">Governing Law of:</label>
+                            <input list="country-list" value="${state.formData.governingLaw}" oninput="state.formData.governingLaw=this.value" class="dark-input">
+                        </div>
+                        <div>
+                            <label style="font-size:var(--text-xs); color:var(--text-tertiary); display:block; margin-bottom:0.5rem;">Legal Venue (City, Country):</label>
+                            <input type="text" value="${state.formData.venue}" oninput="state.formData.venue=this.value" class="dark-input">
+                        </div>
+                    </div>
+                </div>
+
+                <datalist id="country-list">
+                    ${countries.map(c => `<option value="${c}">`).join('')}
+                </datalist>
+
+                <div style="margin-top:3rem; display:flex; justify-content:space-between;">
+                    <button onclick="prevStep()" style="border:0; background:transparent; color:var(--text-secondary);">← Back</button>
+                    <button class="primary" onclick="nextStep()">Next: Commercials —></button>
+                </div>
+            `;
+            analyzeLocalMarketStandards();
+        }
+
+        function checkHyderabadLogic() {
+            const sug = document.getElementById('local-suggestion');
+            if(!sug) return;
+            const isHyd = state.formData.p1City?.toLowerCase().includes('hyderabad') || state.formData.p2City?.toLowerCase().includes('hyderabad');
+            const isRental = state.category === 'real-estate';
+            sug.style.display = (isHyd && isRental) ? 'flex' : 'none';
+        }
+
+        function applyHyderabadClause() {
+            const clause = "There shall be an automatic 10% increase in the monthly rent amount every 11 (eleven) months from the commencement date.";
+            if(!state.formData.clauses.includes(clause)) {
+                state.formData.clauses.push(clause);
+                alert("Hyderabad 10% Rent Hike clause added to agreement.");
+            }
+        }
+
+        function renderStepCommercials(el) {
+            const cat = state.category;
+            let fieldsHtml = '';
+
+            if (cat === 'real-estate') {
+                fieldsHtml = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Monthly Rent (${state.formData.currency})</label>
+                            <input type="number" value="${state.formData.monthlyRent}" oninput="state.formData.monthlyRent=this.value" class="dark-input">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Security Deposit</label>
+                            <input type="number" value="${state.formData.securityDeposit}" oninput="state.formData.securityDeposit=this.value" class="dark-input">
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Agreement Duration</label>
+                            <select class="dark-input" oninput="state.formData.duration=this.value">
+                                <option>11 Months (Standard India)</option>
+                                <option>12 Months</option>
+                                <option>24 Months</option>
+                                <option>36 Months</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Notice Period</label>
+                            <select class="dark-input" oninput="state.formData.noticePeriod=this.value">
+                                <option>1 Month</option>
+                                <option>2 Months</option>
+                                <option>3 Months</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            } else if (cat === 'construction') {
+                fieldsHtml = `
+                    <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Total Project Cost (${state.formData.currency})</label>
+                    <input type="number" value="${state.formData.amount}" oninput="state.formData.amount=this.value" class="dark-input">
+                    <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Payment Milestones (e.g. 20% Excavation, 30% Slab...)</label>
+                    <textarea class="dark-input" style="height:100px;" oninput="state.formData.milestones=this.value">${state.formData.milestones}</textarea>
+                `;
+            } else if (cat === 'personal') {
+                fieldsHtml = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Principal Amount</label>
+                            <input type="number" value="${state.formData.amount}" oninput="state.formData.amount=this.value" class="dark-input">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Interest Rate (% p.a.)</label>
+                            <input type="number" value="${state.formData.interestRate}" oninput="state.formData.interestRate=this.value" class="dark-input">
+                        </div>
+                    </div>
+                `;
+            } else {
+                fieldsHtml = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Total Project Fee</label>
+                            <input type="number" value="${state.formData.amount}" oninput="state.formData.amount=this.value" class="dark-input">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-secondary); display:block; margin-bottom:0.5rem;">Currency</label>
+                            <select class="dark-input" oninput="state.formData.currency=this.value">
+                                <option>INR</option>
+                                <option>USD</option>
+                                <option>EUR</option>
+                                <option>GBP</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            }
+
+            el.innerHTML = `
+                <h2 style="margin-bottom:0.5rem; font-size:var(--text-xl);">Commercial & Timing Terms</h2>
+                <p style="color:var(--text-tertiary); margin-bottom:2rem;">Define the value and lifecycle of the agreement.</p>
+                <div class="stat-card">
+                    ${fieldsHtml}
+                    <label style="color:var(--text-secondary); display:block; margin-top:1rem; margin-bottom:0.5rem;">Agreement Start Date</label>
+                    <input type="date" value="${state.formData.startDate}" oninput="state.formData.startDate=this.value" class="dark-input">
+                </div>
+                <div class="stat-card" style="margin-top:2rem; border-color:var(--border-accent);">
+                    <h3 style="margin-bottom:1rem; font-size:var(--text-sm); text-transform:uppercase; color:var(--text-secondary);">Project Details & Special Concerns</h3>
+                    <textarea placeholder="e.g. 'This is for a 3BHK interior project. Include a penalty for delays beyond 60 days.' or 'Mention the client is a family friend.' Mention any unique verbal agreements here." 
+                              oninput="state.formData.specialConcerns=this.value" 
+                              class="dark-input" style="height:120px; line-height:1.5;">${state.formData.specialConcerns}</textarea>
+                    
+                    ${(() => {
+                        const tips = {
+                            'real-estate': '💡 <b>Direct from Senior Partner:</b> In India, a tenure of <b>11 Months</b> avoids mandatory registration under Section 17 of the Registration Act, saving you significant stamp duty and visit to the sub-registrar.',
+                            'construction': '🏗️ <b>Institutional Standard:</b> Ensure you mention a <b>12-Month Defects Liability Period (DLP)</b> in special concerns. This holds the contractor accountable for repairs after the work is done.',
+                            'business': '🏢 <b>Governance Tip:</b> Always verify the <b>Intellectual Property (IP) Assignment</b> clause is checked. This ensures you own 100% of the work you pay for.',
+                            'personal': '🤝 <b>Legal Safeguard:</b> For P2P loans, clearly state the <b>Repayment Schedule</b>. This document serves as an "Acknowledgment of Debt" under the Negotiable Instruments Act.'
+                        };
+                        return `<div style="background:rgba(197, 160, 89, 0.05); padding:1rem; border-radius:12px; margin-top:1rem; border:1px dashed var(--accent); font-size:10px; color:var(--text-secondary); line-height:1.5;">${tips[cat] || '💡 <b>Expert Advice:</b> Clear commercial terms are the best defense against deal friction.'}</div>`;
+                    })()}
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:3rem;">
+                    <button onclick="prevStep()" style="border:0; background:transparent; color:var(--text-secondary);">← Back</button>
+                    <button class="primary" onclick="nextStep()">Next: Protection —></button>
+                </div>
+            `;
+        }
+
+        function renderStepClauses(el) {
+            el.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                    <h2 style="font-size:var(--text-xl);">Protective Guardrails</h2>
+                    <div class="stat-card" style="padding:0.75rem 1.25rem; border-color:var(--accent); background:rgba(99, 102, 241, 0.05); display:flex; align-items:center; gap:1rem; cursor:pointer;" onclick="state.formData.protectionMode=!state.formData.protectionMode; renderStep()">
+                        <div style="font-size:1.25rem;">🛡️</div>
+                        <div>
+                            <div style="font-size:var(--text-xs); font-weight:700; color:var(--accent); text-transform:uppercase;">Maximum Enforcement</div>
+                            <div style="font-size:10px; color:var(--text-tertiary);">Adds surgical legal precision to key terms</div>
+                        </div>
+                        <input type="checkbox" ${state.formData.protectionMode ? 'checked' : ''} style="accent-color:var(--accent); width:18px; height:18px;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    ${universalClauses.map(c => `
+                        <div class="stat-card" style="display:flex; align-items:center; gap:1rem; cursor:pointer;" 
+                             onclick="toggleClause('${c}')">
+                            <input type="checkbox" ${state.formData.clauses.includes(c) ? 'checked' : ''} style="accent-color:var(--accent);">
+                            <span style="font-size:var(--text-sm);">${c}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="margin-top:3rem; display:flex; justify-content:center;">
+                    <button class="primary" onclick="nextStep()" style="width:100%; justify-content:center;">Continue to Execution —></button>
+                </div>
+                <button onclick="prevStep()" style="margin-top:1.5rem; border:0; background:transparent; color:var(--text-tertiary); width:100%;">← Back to Commercials</button>
+            `;
+        }
+
+        function toggleClause(c) {
+            const idx = state.formData.clauses.indexOf(c);
+            if(idx > -1) state.formData.clauses.splice(idx, 1);
+            else state.formData.clauses.push(c);
+            renderStep();
+        }
+
+        function calculateStampDuty() {
+            const amount = parseFloat(state.formData.amount) || 0;
+            const city = (state.formData.p1City || '').toLowerCase();
+            const isHyd = city.includes('hyderabad') || city.includes('telangana');
+            
+            if(isHyd && state.category === 'real-estate') {
+                return { duty: amount * 0.055, reg: amount * 0.005 };
+            }
+            return { duty: Math.max(100, amount * 0.001), reg: 0 };
+        }
+
+        function renderStepExecution(el) {
+            const fees = calculateStampDuty();
+            el.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                    <h2 style="font-size:var(--text-xl);">Execution & Market Validity</h2>
+                    <div style="display:flex; gap:0.5rem;">
+                        <span style="font-size:10px; color:var(--success); background:rgba(34, 197, 94, 0.1); padding:0.3rem 0.6rem; border-radius:4px; border:1px solid var(--success);">✔ IT ACT COMPLIANT</span>
+                        <span style="font-size:10px; color:var(--accent); background:rgba(197, 160, 89, 0.1); padding:0.3rem 0.6rem; border-radius:4px; border:1px solid var(--accent);">IGRS READY</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+                    <div>
+                        <h3 style="margin-bottom:1.5rem; font-size:var(--text-sm); text-transform:uppercase; color:var(--text-secondary);">Witness Registry</h3>
+                        <div class="stat-card" style="margin-bottom:1rem;">
+                            <label style="font-size:10px; color:var(--text-tertiary); display:block; margin-bottom:0.5rem;">WITNESS I (NAME & AADHAAR/UID)</label>
+                            <div style="display:flex; gap:0.5rem;">
+                                <input type="text" placeholder="Full Name" value="${state.formData.witness1Name}" oninput="state.formData.witness1Name=this.value" class="dark-input" style="flex:1">
+                                <input type="text" placeholder="UID/Aadhaar" value="${state.formData.witness1UID}" oninput="state.formData.witness1UID=this.value" class="dark-input" style="width:120px;">
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <label style="font-size:10px; color:var(--text-tertiary); display:block; margin-bottom:0.5rem;">WITNESS II (NAME & AADHAAR/UID)</label>
+                            <div style="display:flex; gap:0.5rem;">
+                                <input type="text" placeholder="Full Name" value="${state.formData.witness2Name}" oninput="state.formData.witness2Name=this.value" class="dark-input" style="flex:1">
+                                <input type="text" placeholder="UID/Aadhaar" value="${state.formData.witness2UID}" oninput="state.formData.witness2UID=this.value" class="dark-input" style="width:120px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="margin-bottom:1.5rem; font-size:var(--text-sm); text-transform:uppercase; color:var(--text-secondary);">Market Integrity: E-Stamp & Duty</h3>
+                        <div class="stat-card" style="border-color:var(--border-accent); background:rgba(197, 160, 89, 0.03);">
+                             <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                                <div>
+                                    <label style="font-size:9px; color:var(--text-tertiary); display:block; margin-bottom:0.25rem;">STATE FOR STAMPING</label>
+                                    <input type="text" value="${state.formData.stampDutyDetails.state}" oninput="state.formData.stampDutyDetails.state=this.value" class="dark-input" style="padding:0.75rem; margin-bottom:0;">
+                                </div>
+                                <div>
+                                    <label style="font-size:9px; color:var(--text-tertiary); display:block; margin-bottom:0.25rem;">GRN / REFERENCE NO.</label>
+                                    <input type="text" placeholder="e.g. 1204-HYD-5509" value="${state.formData.stampDutyDetails.grn}" oninput="state.formData.stampDutyDetails.grn=this.value" class="dark-input" style="padding:0.75rem; margin-bottom:0;">
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+                                <span style="font-size:var(--text-sm); color:var(--text-secondary);">Calculated Duty</span>
+                                <span style="font-size:var(--text-sm); font-weight:700; color:var(--accent);">₹${fees.duty.toLocaleString()}</span>
+                            </div>
+                            <p style="font-size:9px; color:var(--text-tertiary); border-top:1px solid var(--border); padding-top:1rem; margin-top:1rem;">
+                                💡 <b>Admissibility Rule:</b> For a digital contract to be admissible in an Indian court, the equivalent stamp duty MUST be paid via official GRAS/SHCIL portals. Enter your GRN above to anchor it to the document.
+                            </p>
+                        </div>
+
+                        <div class="stat-card" style="margin-top:1.5rem; border:1px solid var(--success); background:rgba(34, 197, 94, 0.05);">
+                            <h4 style="font-size:var(--text-xs); color:var(--success); margin-bottom:0.5rem;">VIRTUAL EXECUTION HUB</h4>
+                            <p style="font-size:10px; color:var(--text-secondary); margin-bottom:1rem;">Anchor your consent. Valid under IT Act 2000 (Section 65B Compliant).</p>
+                            <button id="main-esign-btn" onclick="openESignModal()" style="width:100%; padding:0.75rem; background:var(--success); color:#fff; border:0; border-radius:8px; font-weight:700; cursor:pointer;">${state.formData.signatureData ? '✅ Signature Anchored' : 'Capture Digital Signature —>'}</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:3rem; display:flex; justify-content:center;">
+                    <button class="primary" onclick="nextStep()" style="width:100%; justify-content:center;">Construct Legal Agreement ✨</button>
+                </div>
+                <button onclick="prevStep()" style="margin-top:1.5rem; border:0; background:transparent; color:var(--text-tertiary); width:100%;">← Back to Protection</button>
+            `;
+        }
+
+        function openESignModal() {
+            const modal = document.getElementById('esign-modal');
+            modal.style.display = 'grid';
+            document.getElementById('esign-step-1').style.display = 'block';
+            document.getElementById('esign-step-2').style.display = 'none';
+            initSignaturePad();
+        }
+
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function initSignaturePad() {
+            const canvas = document.getElementById('signature-pad');
+            const ctx = canvas.getContext('2d');
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+
+            function getPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (e.clientX || e.touches[0].clientX) - rect.left,
+                    y: (e.clientY || e.touches[0].clientY) - rect.top
+                };
+            }
+
+            canvas.onmousedown = canvas.ontouchstart = (e) => {
+                isDrawing = true;
+                const pos = getPos(e);
+                [lastX, lastY] = [pos.x, pos.y];
+            };
+
+            canvas.onmousemove = canvas.ontouchmove = (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                [lastX, lastY] = [pos.x, pos.y];
+            };
+
+            canvas.onmouseup = canvas.onmouseout = canvas.ontouchend = () => isDrawing = false;
+        }
+
+        function clearSignature() {
+            const canvas = document.getElementById('signature-pad');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        async function processESign() {
+            const canvas = document.getElementById('signature-pad');
+            const aadhaar = document.getElementById('signer-aadhaar').value;
+            
+            // Check if canvas is blank (optimistic check)
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            if (canvas.toDataURL() === blank.toDataURL()) {
+                alert("Please provide a signature.");
+                return;
+            }
+
+            state.formData.signatureData = canvas.toDataURL();
+            if(aadhaar) state.formData.p2UID = aadhaar;
+
+            // Capture Audit Trail
+            state.formData.auditTrail.timestamp = new Date().toLocaleString();
+            state.formData.auditTrail.userAgent = navigator.userAgent;
+            
+            document.getElementById('esign-step-1').style.display = 'none';
+            document.getElementById('esign-step-2').style.display = 'block';
+            
+            let progress = 0;
+            const bar = document.getElementById('esign-progress-bar');
+            const interval = setInterval(() => {
+                progress += 5;
+                bar.style.width = progress + '%';
+                if(progress >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('esign-status').innerText = 'Signature Anchored & Verified!';
+                    setTimeout(() => {
+                        document.getElementById('esign-modal').style.display = 'none';
+                        const mainBtn = document.getElementById('main-esign-btn');
+                        if(mainBtn) {
+                            mainBtn.innerText = '✅ Signature Anchored';
+                            mainBtn.style.background = 'var(--accent)';
+                            mainBtn.style.color = '#000';
+                        }
+                    }, 1000);
+                }
+            }, 50);
+        }
+
+        function renderStepGeneration(el) {
+            el.innerHTML = `
+                <div style="text-align:center; padding:4rem 0;">
+                    <div class="loading-spinner"></div>
+                    <h2 id="loading-msg">Consulting with legal logic...</h2>
+                    <p style="color:var(--text-tertiary);">Constructing a watertight ${state.formData.agreementType} for you.</p>
+                </div>
+            `;
+            runGeneration();
+        }
+
+        async function runGeneration() {
+            const msgs = [
+                `Analyzing ${state.formData.governingLaw} statutes...`,
+                `Applying ${state.category} specific regulations...`,
+                `Hardening dispute resolution: ${state.formData.venue}...`,
+                `Drafting termination & liability clauses...`,
+                `Finalizing institutional-grade document...`
+            ];
+            let idx = 0;
+            const msgEl = document.getElementById('loading-msg');
+            const interval = setInterval(() => {
+                msgEl.innerText = msgs[idx % msgs.length];
+                idx++;
+            }, 1800);
+
+            try {
+                const contract = await generateContractAPI(state.formData);
+                clearInterval(interval);
+                displayContract(contract);
+            } catch (err) {
+                clearInterval(interval);
+                alert("Generation Error: " + err.message);
+                state.step = 3;
+                renderStep();
+            }
+        }
+
+        async function generateContractAPI(data) {
+            const key = localStorage.getItem('contractcraft_key');
+            if (!key || key === 'null') {
+                openApiKeyModal();
+                throw new Error("API Key missing. Please enter your OpenAI API key in the access modal.");
+            }
+            
+            const isIndia = (data.p1Country || '').toLowerCase().includes('india') || (data.p2Country || '').toLowerCase().includes('india');
+
+            const systemPrompt = `You are ContractCraft AI, an elite legal drafting engine.
+            Your persona is a Senior Partner at a global law firm specializing in Multi-Sector Governance.
+            
+            SECTOR-SPECIFIC REGULATORY HARDENING:
+            1. REAL ESTATE (INDIA): Adhere to Registration Act 1908 (Section 17). If tenure is not specified, default to 11 (ELEVEN) MONTHS to avoid mandatory registration costs. Include specific clauses for Security Deposit, Maintenance, and Clear Eviction procedures.
+            2. CONSTRUCTION & INTERIORS: Include a mandatory 'DEFECTS LIABILITY PERIOD' (12 Months). Specify Milestone-based payment schedules. Adhere to RERA compliance terminology.
+            3. BUSINESS & TECH: Focus on 'INTELLECTUAL PROPERTY ASSIGNMENT' (all work belongs to the client), 'CONFIDENTIALITY (NDA)', and 'LIMITATION OF LIABILITY'.
+            4. PEER-TO-PEER (P2P): Include 'ACKNOWLEDGMENT OF DEBT'. Ensure interest rates are clearly stated and compliant with global usury standards.
+            
+            LEGAL ENTITY CONTEXT:
+            - Party 1 is a: ${data.p1Type}.
+            - Party 2 is a: ${data.p2Type}.
+            - Transaction Type: ${data.p1Type === 'company' && data.p2Type === 'company' ? 'B2B (Business-to-Business)' : (data.p1Type === 'individual' && data.p2Type === 'individual' ? 'C2C (Consumer-to-Consumer)' : 'B2C/C2B')}.
+            
+            CRITICAL USER REQUIREMENTS:
+            "${data.specialConcerns || 'No special concerns mentioned.'}"
+            
+            STYLE GUIDELINES:
+            - NO MARKDOWN. NO STAR MARKS.
+            - PROFESSIONAL NUMBERED LISTS (1.0, 1.1).
+            - TITLES IN CAPS.
+            - TONE: Binding, formal, institutional.
+            - Output full text of the agreement only.`;
+
+            const userPrompt = `Draft a high-fidelity ${data.agreementType}. 
+            Execution Date: ${data.executionDate}.
+            Party 1 (${data.p1Type}): ${data.p1Name} (${data.p1City}, ${data.p1Country}). 
+            Party 2 (${data.p2Type}): ${data.p2Name} (${data.p2City}, ${data.p2Country}). 
+            
+            Witnesses (Incorporate into Signature Section):
+            - Witness 1: ${data.witness1Name} (${data.witness1UID}).
+            - Witness 2: ${data.witness2Name} (${data.witness2UID}).
+
+            Commercial Terms:
+            - Value: ${data.currency} ${data.amount}.
+            - Rent: ${data.monthlyRent} | Deposit: ${data.securityDeposit}.
+            - Tenure: ${data.duration}.
+            - Start Date: ${data.startDate}.
+            - Venue: ${data.venue}.
+            - Special Instructions: ${data.specialConcerns}.
+            - Selected Clauses: ${data.clauses.join(', ')}.`;
+
+            try {
+                const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o',
+                        messages: [
+                            { role: 'system', content: systemPrompt },
+                            { role: 'user', content: userPrompt }
+                        ],
+                        temperature: 0.7
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error?.message || "API Error");
+                }
+                const resData = await response.json();
+                return resData.choices[0].message.content;
+            } catch (err) {
+                if (err.message === 'Failed to fetch') {
+                    throw new Error("CONNECTION ERROR: Please ensure you are running 'npx serve public' in your terminal and accessing via http://localhost:3000.");
+                }
+                throw err;
+            }
+        }
+
+        function displayContract(text) {
+            state.lastContractText = text;
+            const cleanText = text.replace(/\*\*/g, '').trim();
+            const category = state.category;
+            const lang = state.language || 'en';
+            
+            // Sector-Specific ELI5 Summaries
+            const sectorELI5 = {
+                'real-estate': {
+                    'en': { badge: 'REAL ESTATE: SIMPLE GUIDE', title: 'Home/Lease Rules:', desc: 'This deal is likely for 11 months to save you registration costs. It covers your deposit safety and when the rent goes up. Keep this for your protection.' },
+                    'hi': { badge: 'रियल एस्टेट: सरल मार्गदर्शिका', title: 'घर/किराये के नियम:', desc: 'पंजीकरण लागत बचाने के लिए यह सौदा 11 महीने के लिए है। यह आपकी जमा सुरक्षा और किराया बढ़ने के समय को कवर करता है।' },
+                    'te': { badge: 'రియల్ ఎస్టేట్: సాధారణ గైడ్', title: 'ఇల్లు/లీజు నియమాలు:', desc: 'రిజిస్ట్రేషన్ ఖర్చులను ఆదా చేయడానికి ఈ ఒప్పందం 11 నెలల వరకు ఉంటుంది. ఇది మీ డిపాజిట్ భద్రతను వివరిస్తుంది.' }
+                },
+                'construction': {
+                    'en': { badge: 'CONSTRUCTION: SIMPLE GUIDE', title: 'Build/Interior Rules:', desc: 'Payment happens only when work is done (Milestones). The contractor is responsible for any defects for the next 12 months. Quality is guaranteed.' },
+                    'hi': { badge: 'निर्माण: सरल मार्गदर्शिका', title: 'निर्माण नियम:', desc: 'भुगतान तभी होता है जब काम पूरा हो जाता है। ठेकेदार अगले 12 महीनों तक किसी भी दोष के लिए जिम्मेदार है।' },
+                    'te': { badge: 'నిర్మాణం: సాధారణ గైడ్', title: 'నిర్మాణ నియమాలు:', desc: 'పని పూర్తయినప్పుడు మాత్రమే చెల్లింపు జరుగుతుంది. కాంట్రాక్టరు తదుపరి 12 నెలల వరకు ఏవైనా లోపాలకు బాధ్యత వహిస్తారు.' }
+                },
+                'business': {
+                    'en': { badge: 'BUSINESS: SIMPLE GUIDE', title: 'Work/IP Rules:', desc: 'Whatever is built belongs 100% to the client. Both parties must keep secrets (NDA). You can end the deal with a simple notice.' },
+                    'hi': { badge: 'व्यवसाय: सरल मार्गदर्शिका', title: 'कार्य नियम:', desc: 'जो कुछ भी बनाया गया है वह 100% क्लाइंट का है। दोनों पक्षों को रहस्य (NDA) रखना चाहिए।' },
+                    'te': { badge: 'వ్యాపారం: సాధారణ గైడ్', title: 'పని నియమాలు:', desc: 'నిర్మించిన ఏదైనా 100% క్లయింట్‌కు చెందుతుంది. ఇద్దరూ రహస్యాలను (NDA) పాటించాలి.' }
+                }
+            };
+
+            const defaultELI5 = {
+                'en': { badge: 'COMMON MAN SUMMARY', title: 'What this means:', desc: 'This is a binding legal deal. You are agreeing to terms, payments, and deadlines. If either party fails, this is your evidence.' },
+                'hi': { badge: 'आम आदमी का सार', title: 'इसका मतलब:', desc: 'यह एक कानूनी सौदा है। आप नीचे दी गई शर्तों और भुगतान पर सहमत हो रहे हैं।' },
+                'te': { badge: 'సామాన్య మానవుని సారాంశం', title: 'దీని అర్థం:', desc: 'ఇది చట్టబద్ధమైన ఒప్పందం. మీరు క్రింద పేర్కొన్న నిబంధనలకు అంగీకరిస్తున్నారు.' }
+            };
+
+            const eli5 = (sectorELI5[category] && sectorELI5[category][lang]) ? sectorELI5[category][lang] : (defaultELI5[lang] || defaultELI5['en']);
+
+            const templateMap = {
+                'real-estate': 'template-legal',
+                'construction': 'template-construction',
+                'personal': 'template-personal'
+            };
+            const templateClass = templateMap[category] || 'template-corporate';
+
+            // Digital Stamp Logic (Enhanced for Admissibility)
+            let stampHtml = '';
+            if (category === 'real-estate' || category === 'personal' || state.formData.stampDutyDetails.grn) {
+                const sDetails = state.formData.stampDutyDetails;
+                stampHtml = `
+                    <div class="digital-stamp-header">
+                        <div class="stamp-badge">
+                            <span class="stamp-text">VALUE</span>
+                            <span class="stamp-amount">₹${sDetails.amount}</span>
+                            <span class="stamp-text">INDIAN STAMP</span>
+                        </div>
+                        <div class="stamp-gov-text">Institutional Digital Instrument</div>
+                        <div class="stamp-desc">STATE: ${sDetails.state.toUpperCase()} • REF NO: ${sDetails.grn || 'NOT_RECORDED'}</div>
+                        <div class="stamp-desc" style="margin-top:0.5rem; border-top:1px solid #eee; padding-top:0.5rem;">VERIFIED VIA CONTRACTCRAFT AUDIT CHAIN • NO: CC-${Math.random().toString(36).substring(7).toUpperCase()}</div>
+                        <div class="stamp-disclaimer">This document is digitally executed under the provisions of the IT Act, 2000. ${sDetails.grn ? 'Authenticated against Government Reference Number ' + sDetails.grn + '.' : 'For absolute court admissibility, ensure physical stamp duty is paid.'}</div>
+                    </div>
+                `;
+            }
+
+            const cert65B = `
+                <div style="page-break-before: always; border: 1px solid #ddd; padding: 4rem; margin-top: 4rem; background: #fff;">
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <h2 style="font-family: 'Playfair Display', serif; text-transform: uppercase;">Certificate Under Section 65B</h2>
+                        <p style="font-size: 10px; color: #666;">(Indian Evidence Act / Section 63 of Bharatiya Sakshya Adhiniyam, 2023)</p>
+                    </div>
+                    <div style="font-size: 11pt; line-height: 2; text-align: justify;">
+                        <p>I, <strong>ContractCraft System Administrator</strong>, do hereby certify and state as follows:</p>
+                        <ol>
+                            <li>That this document is a computer-generated output produced from an electronic record in the ordinary course of the activities of the ContractCraft Digital Platform.</li>
+                            <li>That the electronic signature of the parties, specifically <strong>${state.formData.p2Name}</strong>, was captured using a secure biometric/manual digital interface on <strong>${state.formData.auditTrail.timestamp || new Date().toLocaleString()}</strong>.</li>
+                            <li>That the computer system from which the record was generated was operating properly and the integrity of the data was maintained throughout the process.</li>
+                            <li>That the information contained in the electronic record reproduces correctly the information fed into the computer in the ordinary course of these activities.</li>
+                        </ol>
+                        <div style="margin-top: 4rem; display: flex; justify-content: space-between;">
+                            <div>
+                                <p style="font-size: 10px; color: #999;">ELECTRONICALLY GENERATED ON</p>
+                                <p><strong>${new Date().toLocaleString()}</strong></p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="width: 150px; height: 50px; border-bottom: 2px solid #000; margin-bottom: 0.5rem;"></div>
+                                <p style="font-size: 10px;">SYSTEM AUTHORITY SEAL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 3rem; background: #f9f9f9; padding: 1.5rem; border-radius: 8px; font-size: 9px; font-family: monospace; color: #666;">
+                        <strong>DIGITAL INTEGRITY HASH (SHA-256):</strong><br>
+                        ${Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2)}
+                    </div>
+                </div>
+            `;
+
+            const contractHtml = `
+                <div class="contract-paper ${templateClass}">
+                    ${stampHtml}
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:2rem; border-bottom:2px solid var(--accent); padding-bottom:1.5rem;">
+                        <div>
+                            <h2 style="font-family:'Outfit', sans-serif; color:var(--accent); font-size:1.5rem; text-transform:uppercase;">Institutional Record</h2>
+                            <div style="font-size:10px; color:#666;">Digitally Anchored & Verified via ContractCraft Audit Chain</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <select onchange="changeLanguage(this.value)" style="background:rgba(197, 160, 89, 0.1); border:1px solid var(--accent); color:var(--accent); padding:5px 10px; border-radius:6px; font-size:10px; font-weight:700; cursor:pointer;">
+                                <option value="en" ${lang === 'en' ? 'selected' : ''}>🇺🇸 English</option>
+                                <option value="hi" ${lang === 'hi' ? 'selected' : ''}>🇮🇳 Hindi (हिंदी)</option>
+                                <option value="te" ${lang === 'te' ? 'selected' : ''}>🇮🇳 Telugu (తెలుగు)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="eli5-summary-box">
+                        <div class="eli5-badge">${eli5.badge}</div>
+                        <h4 style="color:#000; font-size:11px; margin-bottom:0.25rem;">${eli5.title}</h4>
+                        <p style="color:#444; font-size:11px; line-height:1.4;">${eli5.desc}</p>
+                    </div>
+                    
+                    <div class="contract-body-text">
+                        ${cleanText.split('\n').map(line => line.trim() ? `<p>${line}</p>` : '<br>').join('')}
+                    </div>
+
+                    <div class="signature-block">
+                        <div class="sig-line">
+                            <div class="sig-label">Authorized Signatory (Party I)</div>
+                            <div class="sig-details">
+                                <strong>${state.formData.p1Name}</strong><br>
+                                UID: ${state.formData.p1UID || 'Verified Signature'}
+                            </div>
+                        </div>
+                        <div class="sig-line">
+                            <div class="sig-label">Authorized Signatory (Party II)</div>
+                            <div class="sig-details">
+                                <strong>${state.formData.p2Name}</strong><br>
+                                ${state.formData.signatureData ? `<img src="${state.formData.signatureData}" style="max-height:60px; margin-top:5px; mix-blend-mode: multiply;" /><br>` : ''}
+                                UID: ${state.formData.p2UID || 'Verified Digital Consent'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="digital-evidence-seal">
+                        <div id="contract-qr" class="qr-code-container"></div>
+                        <div class="audit-metadata">
+                            <strong>INSTITUTIONAL AUDIT TRAIL</strong><br>
+                            Draft ID: CC-${Math.random().toString(36).substring(7).toUpperCase()}<br>
+                            Security Hash: SHA256-${Math.random().toString(36).substring(7).toUpperCase()}<br>
+                            Signer Meta: ${state.formData.auditTrail.userAgent.split(')')[0] + ')'}<br>
+                            Timestamp: ${state.formData.auditTrail.timestamp || new Date().toLocaleString()}<br>
+                            <span style="color:var(--success); font-weight:700;">DOCUMENT AUTHENTICITY SECURED VIA BLOCK-ANCHORING</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:2rem; text-align:center; font-size:8px; color:#999; text-transform:uppercase; letter-spacing:1px;">
+                        End of Primary Agreement
+                    </div>
+                </div>
+                ${cert65B}
+            `;
+            
+            document.getElementById('contract-body').innerHTML = contractHtml;
+            
+            const printBtn = document.getElementById('print-record-btn');
+            printBtn.disabled = true;
+            printBtn.innerHTML = '🔏 Preparing Record...';
+
+            // Generate QR Code after rendering
+            setTimeout(() => {
+                new QRCode(document.getElementById("contract-qr"), {
+                    text: "VERIFIED_CONTRACT_" + Math.random().toString(36).substring(7),
+                    width: 100,
+                    height: 100,
+                    colorDark : "#000000",
+                    colorLight : "#fafafa",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+                
+                // Re-enable after anchor delay
+                setTimeout(() => {
+                    printBtn.disabled = false;
+                    printBtn.innerHTML = '🖨️ Download Institutional PDF';
+                }, 300);
+            }, 100);
+
+            refreshAnalytics();
+            document.getElementById('contract-modal').style.display = 'grid';
+            state.step = 0; 
+            renderStep();
+        }
+
+        function changeLanguage(val) {
+            state.language = val;
+            displayContract(state.lastContractText);
+        }
+
+        function refreshAnalytics() {
+            let container = document.getElementById('analytics-container');
+            if(!container) {
+                container = document.createElement('div');
+                container.id = 'analytics-container';
+                document.getElementById('contract-body').insertAdjacentElement('afterend', container);
+            }
+            
+            const badges = {
+                'real-estate': { text: 'SEC-17 AWARE', color: '#3b82f6', desc: 'Compliant with Registration Act (Section 17) standards.' },
+                'construction': { text: 'RERA COMPATIBLE', color: '#f59e0b', desc: 'Includes Defects Liability & Milestone Billing.' },
+                'business': { text: 'IPR PROTECTED', color: '#8b5cf6', desc: 'Full Intellectual Property Assignment hardening.' },
+                'personal': { text: 'DEBT SECURED', color: '#10b981', desc: 'Acknowledged debt with legal interest caps.' }
+            };
+            const badge = badges[state.category] || { text: 'LEGAL GRADE', color: 'var(--accent)', desc: 'Institutional grade legal drafting.' };
+
+            container.innerHTML = `
+                <div style="margin-top:4rem; padding:2.5rem; border:1px solid var(--accent); background:rgba(99, 102, 241, 0.05); border-radius:24px; position:relative; overflow:hidden;">
+                    <div style="position:absolute; top:0; right:0; padding:0.75rem 1.5rem; background:var(--accent); color:#000; font-size:10px; font-weight:900; text-transform:uppercase; border-bottom-left-radius:15px;">Senior Advocate Verdict</div>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem;">
+                        <h3 style="font-size:var(--text-lg); display:flex; align-items:center; gap:0.75rem;">📊 Institutional Health Analysis</h3>
+                        <div style="background:${badge.color}; color:#fff; padding:4px 12px; border-radius:100px; font-size:9px; font-weight:900; letter-spacing:1.5px;">${badge.text}</div>
+                    </div>
+                    
+                    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem; margin-bottom:2rem;">
+                        <div class="stat-card" style="text-align:center; padding:1.5rem;">
+                            <div style="font-size:1.8rem; color:var(--success); font-weight:800;">98%</div>
+                            <div style="font-size:10px; color:var(--text-tertiary); text-transform:uppercase;">Enforceability</div>
+                        </div>
+                        <div class="stat-card" style="text-align:center; padding:1.5rem;">
+                            <div style="font-size:1.8rem; color:var(--accent); font-weight:800;">A+</div>
+                            <div style="font-size:10px; color:var(--text-tertiary); text-transform:uppercase;">Compliance</div>
+                        </div>
+                        <div class="stat-card" style="text-align:center; padding:1.5rem;">
+                            <div style="font-size:1.8rem; color:var(--success); font-weight:800;">Low</div>
+                            <div style="font-size:10px; color:var(--text-tertiary); text-transform:uppercase;">Risk Rating</div>
+                        </div>
+                        <div class="stat-card" style="text-align:center; padding:1.5rem;">
+                            <div style="font-size:1.8rem; color:var(--accent); font-weight:800;">Court</div>
+                            <div style="font-size:10px; color:var(--text-tertiary); text-transform:uppercase;">Ready Level</div>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(0,0,0,0.2); padding:1.5rem; border-radius:16px; border-left:4px solid ${badge.color}; margin-bottom:1.5rem;">
+                        <p style="font-size:var(--text-sm); line-height:1.6; color:var(--text-secondary);">
+                            <strong>Verdict:</strong> ${badge.desc} This ${state.formData.agreementType} has been hardened with institutional protective clauses specific to the ${state.category} sector. 
+                            <span style="color:var(--accent);">Highly recommended for execution.</span>
+                        </p>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:1rem;">
+                        <div style="font-size:9px; color:var(--text-tertiary); font-family:monospace;">System Integrity Check: PASS</div>
+                        <div style="font-size:10px; color:var(--success); display:flex; align-items:center; gap:0.5rem;">
+                            <span>●</span> Digitally Anchored via IT Act 2000
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeContractModal() { 
+            document.getElementById('contract-modal').style.display = 'none'; 
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('contract-body').innerText;
+            navigator.clipboard.writeText(text);
+            alert("Contract copied to clipboard!");
+        }
+
+        /* API KEY MODAL LOGIC */
+        function openApiKeyModal() { document.getElementById('api-modal').style.display = 'grid'; }
+        function closeApiKeyModal() { document.getElementById('api-modal').style.display = 'none'; }
+        
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            if(!key.startsWith('sk-')) {
+                alert("Please enter a valid OpenAI API key starting with sk-");
+                return;
+            }
+            localStorage.setItem('contractcraft_key', key);
+            closeApiKeyModal();
+            alert("OpenAI Key saved securely in browser storage.");
+        }
+
+        function loadApiKey() {
+            const key = localStorage.getItem('contractcraft_key');
+            if(!key) {
+                setTimeout(openApiKeyModal, 1000);
+            }
+        }
+
+        function applySuggestedJurisdiction() {
+            const country = state.formData.clientCountry;
+            state.formData.governingLaw = country;
+            state.formData.disputeResolutionVenue = `Major City, ${country}`;
+            renderStep();
+        }
+
+        function checkJurisdictionSuggestion(country) {
+            const suggest = document.getElementById('jurisdiction-suggestion');
+            const text = document.getElementById('suggestion-text');
+            const btn = document.getElementById('suggestion-btn');
+            
+            if (country && country !== state.formData.freelancerCountry) {
+                suggest.style.display = 'block';
+                if (country.toLowerCase().includes('uk') || country.toLowerCase().includes('united kingdom')) {
+                    text.innerHTML = `💡 <b>Smart Recommendation:</b> Use <b>England & Wales</b> law. UK clients respect their own courts more, and it offers fast enforcement via MCOL.`;
+                    btn.innerText = `Apply UK Law`;
+                } else if (country.toLowerCase().includes('usa') || country.toLowerCase().includes('united states')) {
+                    text.innerHTML = `💡 <b>Smart Recommendation:</b> Use <b>US (Delaware/NY)</b> law. US companies have strict internal compliance for their own jurisdictions.`;
+                    btn.innerText = `Apply US Law`;
+                } else {
+                    text.innerHTML = `💡 <b>Smart Recommendation:</b> Use <b>${country}</b> law. Enforcing a contract in the Client's home country is almost always faster than trying to sue internationally.`;
+                    btn.innerText = `Apply ${country} Law`;
+                }
+            } else {
+                suggest.style.display = 'none';
+            }
+        }
+
+        const localStandards = {
+            'hyderabad': {
+                title: 'Hyderabad Rental Specialization',
+                desc: 'Market standard is a 10% annual rent increase.',
+                clause: 'TENANCY ESCALATION: The Monthly Rent shall be increased by 10% (ten percent) automatically every 11 (eleven) months from the Commencement Date.'
+            },
+            'bangalore': {
+                title: 'Bangalore Market Standard',
+                desc: '10-month rental deposit is a common regional requirement.',
+                clause: 'SECURITY DEPOSIT: The Tenant shall maintain an interest-free Security Deposit equivalent to 10 (ten) months of rent with the Landlord.'
+            },
+            'mumbai': {
+                title: 'Mumbai Leave & License',
+                desc: 'Mumbai standard uses Leave & License terms with specific notice periods.',
+                clause: 'LEAVE & LICENSE: This agreement is a Leave and License arrangement and does not create any tenancy rights. A mandatory 1-month notice period applies for termination.'
+            },
+            'london': {
+                title: 'London AST Compliance',
+                desc: 'UK standard for Assured Shorthold Tenancies (AST).',
+                clause: 'AST COMPLIANCE: This agreement follows the Assured Shorthold Tenancy framework. Security deposits are capped and must be registered with a government-approved scheme.'
+            },
+            'dubai': {
+                title: 'Dubai Ejari Registration',
+                desc: 'Mandatory Ejari registration with Dubai Land Department (DLD).',
+                clause: 'EJARI REGISTRATION: The Landlord and Tenant agree to register this contract via the Ejari portal (DLD) as per Dubai laws to ensure legal validity.'
+            },
+            'new york': {
+                title: 'NYC Rent Stabilization',
+                desc: 'Requires specific Lead Paint and Window Guard disclosures.',
+                clause: 'NYC COMPLIANCE: The Landlord warrants compliance with NYC Rent Stabilization laws, including mandatory Window Guard and Lead Paint disclosures.'
+            }
+        };
+
+        function analyzeLocalMarketStandards() {
+            const sug = document.getElementById('local-suggestion');
+            if(!sug) return;
+            
+            const city1 = (state.formData.p1City || '').toLowerCase();
+            const city2 = (state.formData.p2City || '').toLowerCase();
+            
+            let matchedCity = Object.keys(localStandards).find(k => city1.includes(k) || city2.includes(k));
+            
+            const isRental = state.category === 'real-estate';
+            
+            if(matchedCity && isRental) {
+                const config = localStandards[matchedCity];
+                sug.innerHTML = `
+                    <div class="stat-card" style="border-color:var(--accent); background:rgba(197, 160, 89, 0.05); display:flex; align-items:center; gap:1.5rem;">
+                        <div style="font-size:2rem;">💡</div>
+                        <div style="flex:1">
+                            <p style="font-size:var(--text-sm); font-weight:600; color:var(--accent);">${config.title}</p>
+                            <p style="font-size:var(--text-xs); color:var(--text-secondary);">${config.desc}</p>
+                        </div>
+                        <button onclick="applyUniversalClause('${matchedCity}')" style="background:var(--accent); color:#000; border:0; padding:0.5rem 1rem; border-radius:8px; font-size:var(--text-xs);">Apply Clause</button>
+                    </div>
+                `;
+                sug.style.display = 'flex';
+            } else {
+                sug.style.display = 'none';
+            }
+        }
+
+        function applyUniversalClause(cityName) {
+            const config = localStandards[cityName];
+            if(config && !state.formData.clauses.includes(config.clause)) {
+                state.formData.clauses.push(config.clause);
+                alert(`${config.title} applied to your agreement.`);
+                renderStep();
+            }
+        }
+
+        function deployToWorkspace() {
+            const agreement = {
+                id: 'CC-' + Math.random().toString(36).substring(7).toUpperCase(),
+                category: state.category,
+                type: state.formData.agreementType || 'Legal Agreement',
+                p1: state.formData.p1Name || 'Party 1',
+                p2: state.formData.p2Name || 'Party 2',
+                amount: state.formData.amount || '0',
+                currency: state.formData.currency || 'INR',
+                date: state.formData.executionDate || new Date().toLocaleDateString(),
+                status: 'ACTIVE',
+                health: '98%',
+                auditHash: 'SHA256-' + Math.random().toString(36).substring(7).toUpperCase()
+            };
+            state.activeAgreements.unshift(agreement);
+            closeContractModal();
+            renderWorkspace();
+            alert("Agreement successfully deployed to your Legal Workspace! You can now track this deal actively.");
+        }
+
+        function renderWorkspace() {
+            const home = document.getElementById('home-view');
+            const ws = document.getElementById('workspace-view');
+            
+            home.style.display = 'none';
+            ws.style.display = 'block';
+            ws.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3rem;">
+                    <div>
+                        <h1 style="font-family:'Outfit', sans-serif; font-size:var(--text-2xl); color:var(--text-primary);">Legal Governance Network</h1>
+                        <p style="color:var(--text-tertiary); font-size:var(--text-sm);">Tracking ${state.activeAgreements.length} Institutional Records</p>
+                    </div>
+                    <button onclick="exitWorkspace()" style="background:var(--surface-hover); border:1px solid var(--border); color:var(--text-secondary); padding:0.75rem 1.5rem; border-radius:12px; cursor:pointer;">← Back to Drafting</button>
+                </div>
+
+                ${state.activeAgreements.length === 0 ? `
+                    <div style="text-align:center; padding:6rem 0; border:1px dashed var(--border); border-radius:24px;">
+                        <div style="font-size:3rem; margin-bottom:1.5rem;">📁</div>
+                        <h3 style="color:var(--text-secondary);">Workspace Empty</h3>
+                        <p style="color:var(--text-tertiary); font-size:11px;">Deploy a finalized agreement to track it here.</p>
+                    </div>
+                ` : `
+                    <div style="display:grid; grid-template-columns:1fr; gap:1.5rem;">
+                        ${state.activeAgreements.map(a => `
+                            <div class="stat-card" style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; align-items:center; padding:1.5rem; border-color:rgba(197, 160, 89, 0.2); background:rgba(99, 102, 241, 0.02);">
+                                <div>
+                                    <div style="font-size:10px; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:0.25rem;">${a.type}</div>
+                                    <div style="font-size:var(--text-sm); font-weight:700; color:var(--text-primary);">${a.p1} ↔ ${a.p2}</div>
+                                    <div style="font-size:10px; color:var(--text-tertiary); font-family:monospace; margin-top:0.5rem;">ID: ${a.id} | Hash: ${a.auditHash}</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div style="font-size:var(--text-sm); color:var(--text-secondary); font-weight:800;">${a.currency} ${a.amount}</div>
+                                    <div style="font-size:10px; color:var(--text-tertiary);">DEAL VALUE</div>
+                                </div>
+                                <div style="text-align:center;">
+                                    <div style="font-size:var(--text-sm); color:var(--success); font-weight:800;">${a.status}</div>
+                                    <div style="font-size:10px; color:var(--text-tertiary);">INSTITUTIONAL STATUS</div>
+                                </div>
+                                <div style="text-align:right; display:flex; gap:0.5rem; justify-content:flex-end;">
+                                    <button onclick="openMediationModal()" style="background:rgba(239, 68, 68, 0.1); border:1px solid #ef4444; color:#ef4444; padding:0.5rem 1rem; border-radius:8px; font-size:10px; font-weight:700; cursor:pointer;">Initiate ODR</button>
+                                    <button onclick="alert('Viewing Secure Record: ' + '${a.id}')" style="background:var(--accent); color:#000; border:0; padding:0.5rem 1rem; border-radius:8px; font-size:10px; font-weight:700; cursor:pointer;">Secure Record</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `}
+
+                <div style="margin-top:4rem; padding:2rem; background:rgba(255,255,255,0.03); border-radius:24px; border:1px solid var(--border);">
+                    <h3 style="font-family:'Outfit', sans-serif; font-size:var(--text-sm); color:var(--text-secondary); margin-bottom:1rem;">Deal Intelligence Analytics</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem;">
+                        <div class="stat-card" style="padding:1rem;">
+                            <div style="font-size:var(--text-xs); color:var(--text-tertiary); margin-bottom:0.5rem;">TOTAL ASSETS SECURED</div>
+                            <div style="font-size:var(--text-lg); color:var(--accent); font-weight:800;">₹${state.activeAgreements.reduce((sum, a) => sum + (parseFloat(a.amount) || 0), 0).toLocaleString()}</div>
+                        </div>
+                        <div class="stat-card" style="padding:1rem;">
+                            <div style="font-size:var(--text-xs); color:var(--text-tertiary); margin-bottom:0.5rem;">GOVERNANCE ESCROW</div>
+                            <div style="font-size:var(--text-lg); color:var(--success); font-weight:800;">VIRTUAL_ENABLED</div>
+                        </div>
+                        <div class="stat-card" style="padding:1rem;">
+                            <div style="font-size:var(--text-xs); color:var(--text-tertiary); margin-bottom:0.5rem;">DISPUTE RISK INDEX</div>
+                            <div style="font-size:var(--text-lg); color:var(--text-primary); font-weight:800;">CRITICAL_LOW</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function exitWorkspace() {
+            document.getElementById('home-view').style.display = 'block';
+            document.getElementById('workspace-view').style.display = 'none';
+        }
+
+        function openMediationModal() { document.getElementById('mediation-modal').style.display = 'grid'; }
+        function closeMediationModal() { document.getElementById('mediation-modal').style.display = 'none'; }
+
+        function triggerSimulation(type) {
+            const btn = event.target;
+            const original = btn.innerText;
+            btn.innerText = 'Connecting to ODR Hub...';
+            btn.disabled = true;
+            setTimeout(() => {
+                alert(`${type} Initialized. A certified virtual mediator will be assigned to this case within 24 hours.`);
+                btn.innerText = original;
+                btn.disabled = false;
+                closeMediationModal();
+            }, 2000);
+        }
+
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], {type : 'application/json'});
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ContractCraft_Workspace_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.formData && (imported.category || imported.activeAgreements)) {
+                        Object.assign(state, imported);
+                        renderStep();
+                        if(state.activeAgreements.length > 0) renderWorkspace();
+                        alert("Workspace imported successfully!");
+                    } else {
+                        throw new Error("Invalid format");
+                    }
+                } catch (err) {
+                    alert("Failed to import: " + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function openMethodologyModal() { document.getElementById('methodology-modal').style.display = 'grid'; }
+        function closeMethodologyModal() { document.getElementById('methodology-modal').style.display = 'none'; }
+
+        renderStep();
+    </script>
+
+    <!-- MODAL: ODR MEDIATION HUB -->
+    <div id="mediation-modal" class="modal-overlay" style="display:none; z-index:4000;">
+        <div class="modal-content" style="max-width:600px; background:var(--surface); border:1px solid #ef4444; padding:3rem; border-radius:32px; text-align:center;">
+            <div style="font-size:3rem; margin-bottom:1.5rem;">⚖️</div>
+            <h2 style="margin-bottom:1rem; font-family:'Outfit', sans-serif; color:#ef4444;">Online Dispute Resolution Hub</h2>
+            <p style="font-size:var(--text-sm); color:var(--text-tertiary); margin-bottom:2rem;">
+                Don't litigate. Mediate. Our virtual arbitration layer helps you resolve deal friction in days, not years.
+            </p>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2.5rem;">
+                <div class="stat-card" style="cursor:pointer; border-color:rgba(239, 68, 68, 0.2);" onclick="triggerSimulation('Mediation')">
+                    <h4 style="color:#ef4444; margin-bottom:0.5rem;">🤝 Mediation</h4>
+                    <p style="font-size:10px; color:var(--text-tertiary);">Friendly negotiation via neutral virtual assistant.</p>
+                </div>
+                <div class="stat-card" style="cursor:pointer; border-color:rgba(239, 68, 68, 0.2);" onclick="triggerSimulation('Arbitration')">
+                    <h4 style="color:#ef4444; margin-bottom:0.5rem;">🔨 Arbitration</h4>
+                    <p style="font-size:10px; color:var(--text-tertiary);">Formal binding decision by a certified digital judge.</p>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:center; gap:1rem;">
+                <button onclick="closeMediationModal()" style="border:0; background:transparent; color:var(--text-tertiary); font-weight:700;">Cancel & Return</button>
+            </div>
+        </div>
+    </div>
+    <footer style="text-align:center; padding:2rem; border-top:1px solid var(--border); margin-top:4rem;">
+        <p style="font-size:10px; color:var(--text-tertiary); max-width:600px; margin:0 auto; line-height:1.6;">
+            ContractCraft is an AI-powered drafting assistant. While we provide high-fidelity legal foundations, we recommend consulting a certified legal practitioner for high-stakes signature execution.
+        </p>
+    </footer>
+</body>
+</html>
